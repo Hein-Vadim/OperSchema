@@ -23,6 +23,16 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'Schema',
+        href: '/schema',
+        icon: Folder,
+    },
+    {
+        title: 'Laboratory',
+        href: '/laboratory',
+        icon: Folder,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
