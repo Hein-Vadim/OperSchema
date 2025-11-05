@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
-import { dashboard } from '@/routes';
+import { dashboard, schema } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
 import { ref, onMounted, watch, computed } from 'vue';
@@ -9,8 +9,12 @@ import ContentSchema from '@/components/ContentSchema.vue';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Schema',
+        title: 'Dashboard',
         href: dashboard().url,
+    },
+    {
+        title: 'Schema',
+        href: schema().url,
     },
 ];
 
@@ -207,7 +211,7 @@ watch([appearance, () => getSVGContentBBox()], () => {
 </script>
 
 <template>
-    <Head title="Laboratory" />
+    <Head title="Schema" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
