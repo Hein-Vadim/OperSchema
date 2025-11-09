@@ -4,7 +4,6 @@ import { ref } from 'vue';
 const centerX = ref(1000);
 const centerY = ref(1000);
 
-
 const disconnectorStates = ref<Record<string, boolean>>({
     QS1: false,
     QS5: false,
@@ -23,7 +22,7 @@ const breakerStates = ref<Record<string, boolean>>({
 </script>
 
 <template>
-    <g stroke="green" stroke-width="3"
+    <g stroke-width="3" class="color-schema"
        :transform="`translate(${centerX - 200}, ${centerY - 200})`">
         <!--Линия 1-->
         <g id="QS1" class="disconnector"
@@ -83,7 +82,7 @@ const breakerStates = ref<Record<string, boolean>>({
            :stroke="disconnectorStates.QS2 ? 'green' : 'red'"
            @click="() => (disconnectorStates.QS2 = !disconnectorStates.QS2)"
         >
-            <rect x="343" y="24" width="40" height="140" rx="25" ry="25" fill="transparent" stroke="none" />
+            <rect x="343" y="24" width="40" height="100" rx="25" ry="25" fill="transparent" stroke="none" />
             <line x1="363" y1="24" x2="363" y2="56" />
             <line x1="356" y1="56" x2="370" y2="56" />
             <line x1="363" y1="92" x2="363" y2="124" />
