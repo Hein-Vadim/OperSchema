@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue';
 import { useAppearance } from '@/composables/useAppearance';
-import ContentSchema from './ContentSchema.vue';
+import {
+    CANVAS_WIDTH,
+    CANVAS_HEIGHT,
+    MAX_SCALE,
+    MIN_SCALE,
+    WIDTH_4H_SCHEMA,
+    HEIGHT_4H_SCHEMA
+} from '@/composables/constants';
+import Schema4H from './Schemes/Schema4H.vue';
 import ZoomSlider from './ZoomSlider.vue';
-import { CANVAS_WIDTH, CANVAS_HEIGHT, MAX_SCALE, MIN_SCALE } from '@/composables/constants';
 
-// Смена цвета линий в зависимости от темы
 const svgElement = ref<SVGSVGElement | null>(null);
+// Смена цвета линий в зависимости от темы
 const { appearance } = useAppearance();
-
 const isDark = computed(() => appearance.value === 'dark');
 const dotColor = computed(() => (isDark.value ? '#999' : '#ccc'));
 
@@ -19,6 +25,14 @@ const isDragging = ref(false);
 const lastX = ref(0);
 const lastY = ref(0);
 let lastDistance = 0; // Для pinch-zoom
+
+// Автоматический центр на основе размеров схемы
+const viewBoxWidth = CANVAS_WIDTH;
+const viewBoxHeight = CANVAS_HEIGHT;
+
+// Вычисляем координаты для центрирования
+const cx = computed(() => viewBoxWidth / 2 - WIDTH_4H_SCHEMA / 2);
+const cy = computed(() => viewBoxHeight / 2 - HEIGHT_4H_SCHEMA / 2);
 
 function getEventClientX(e: Event): number {
     if (e instanceof MouseEvent) return e.clientX;
@@ -88,12 +102,10 @@ function getSVGContentBBox() {
 function centerOnContent() {
     if (!svgElement.value) return;
 
-    const svgWidth = CANVAS_WIDTH;
-    const svgHeight = CANVAS_HEIGHT;
     const contentBBox = getSVGContentBBox();
 
-    const svgCenterX = svgWidth / 2;
-    const svgCenterY = svgHeight / 2;
+    const svgCenterX = CANVAS_WIDTH / 2;
+    const svgCenterY = CANVAS_HEIGHT / 2;
     const contentCenterX = contentBBox.x + contentBBox.width;
     const contentCenterY = contentBBox.y + contentBBox.height;
 
@@ -209,23 +221,36 @@ function zoom(e: WheelEvent | TouchEvent) {
                 @touchmove="drag"
             >
                 <svg
-                    width="2000" height="2000"
-                    viewBox="0 0 2000 2000" fill="none"
+                    :width="CANVAS_WIDTH"
+                    :height="CANVAS_HEIGHT"
+                    :viewBox="`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`" fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     ref="svgElement"
                 >
                     <defs>
-                        <pattern id="dot-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <circle cx="10" cy="10" r="1" :fill="dotColor" opacity="0.4" />
+                        <!-- Сетка 50x50 -->
+                        <pattern id="grid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+                            <path
+                                d="M 50 0 L 0 0 0 50"
+                                :stroke="dotColor"
+                                stroke-width="0.5"
+                                opacity="0.3"
+                            />
+                        </pattern>
+
+                        <pattern id="dot-pattern" x="-1" y="-1"
+                                 width="50" height="50" patternUnits="userSpaceOnUse">
+                            <circle cx="1" cy="1" r="1" :fill="dotColor" opacity="0.5" />
                         </pattern>
                     </defs>
-                    <ContentSchema />
-                    <rect
-                        x="0" y="0"
-                        width="2000" height="2000"
-                        rx="25" ry="25"
-                        fill="url(#dot-pattern)"
-                        class="pointer-events-none"
+                    <g :transform="`translate(${cx}, ${cy})`" stroke-width="3"  >
+                        <Schema4H />
+                    </g>
+
+                    <rect x="0" y="0" :width="CANVAS_WIDTH" :height="CANVAS_HEIGHT" fill="url(#grid)"
+                          class="pointer-events-none" />
+                    <rect x="0" y="0" :width="CANVAS_WIDTH" :height="CANVAS_HEIGHT" rx="25" ry="25" fill="url(#dot-pattern)"
+                          class="pointer-events-none"
                     />
                 </svg>
             </div>
