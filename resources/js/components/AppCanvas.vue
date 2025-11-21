@@ -11,6 +11,7 @@ import {
 } from '@/composables/constants';
 import Schema4H from './Schemes/Schema4H.vue';
 import ZoomSlider from './ZoomSlider.vue';
+import OneSectionSystemSchin from '@/components/Schemes/OneSectionSystemSchin.vue';
 
 const svgElement = ref<SVGSVGElement | null>(null);
 // Смена цвета линий в зависимости от темы
@@ -245,6 +246,9 @@ function zoom(e: WheelEvent | TouchEvent) {
                     </defs>
                     <g :transform="`translate(${cx}, ${cy})`" stroke-width="3"  >
                         <Schema4H />
+                    </g>
+                    <g :transform="`translate(${cx - 100}, ${cy + 450})`" stroke-width="3"  >
+                        <OneSectionSystemSchin />
                     </g>
 
                     <rect x="0" y="0" :width="CANVAS_WIDTH" :height="CANVAS_HEIGHT" fill="url(#grid)"

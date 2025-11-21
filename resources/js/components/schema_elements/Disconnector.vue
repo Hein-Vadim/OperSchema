@@ -41,7 +41,7 @@ const getTransformOrigin = computed(() => {
     <template v-if="orientation === 'vertical'">
         <rect
             :x="x"
-            :y="y - 10"
+            :y="y"
             width="40" height="100"
             rx="25" ry="25"
             fill="transparent" stroke="none"
@@ -66,7 +66,7 @@ const getTransformOrigin = computed(() => {
     <!-- Горизонтальный разъединитель -->
     <template v-else-if="orientation === 'horizontal'">
         <rect
-            :x="x" :y="y"
+            :x="x + 10" :y="y"
             width="100" height="40"
             rx="25" ry="25"
             fill="transparent" stroke="none"

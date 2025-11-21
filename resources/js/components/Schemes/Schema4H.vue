@@ -37,7 +37,6 @@ const breakerStates = ref<Record<string, boolean>>({
       :y="100"
       orientation="vertical"
     />
-
     <Breaker
       id="Q1"
       v-model:modelValue="breakerStates.Q1"
@@ -96,5 +95,4 @@ const breakerStates = ref<Record<string, boolean>>({
       :y="80"
       orientation="horizontal"
     />
-
 </template>

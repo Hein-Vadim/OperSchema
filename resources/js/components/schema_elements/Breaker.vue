@@ -42,6 +42,7 @@ const toggle = () => {
       :class="{ rotated: modelValue }"
       :style="{ transformOrigin: `${props.x + 20}px ${props.y + 20}px` }"
     />
+    <title>{{ id }} — {{ modelValue ? 'Включен' : 'Отключен' }}</title>
   </g>
 </template>
 
