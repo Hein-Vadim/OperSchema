@@ -7,15 +7,15 @@ const props = defineProps<{
   x: number
   y: number
   orientation: 'vertical' | 'horizontal' | 'horizontal-alt'
-  modelValue: boolean
+  isActive: boolean
 }>()
 
 const emit = defineEmits<{
-  'update:modelValue': [value: boolean]
+  'update:isActive': [value: boolean]
 }>()
 
 const toggle = () => {
-  emit('update:modelValue', !props.modelValue)
+  emit('update:isActive', !props.isActive)
 }
 
 // Только для подвижного контакта
@@ -34,7 +34,7 @@ const getTransformOrigin = computed(() => {
   <g
     :id="id"
     class="disconnector"
-    :stroke="modelValue ? '#0f0' : '#f00'"
+    :stroke="isActive ? '#0f0' : '#f00'"
     @click="toggle"
   >
     <!-- Вертикальный разъединитель -->
@@ -58,7 +58,7 @@ const getTransformOrigin = computed(() => {
         :x2="x + 20"
         :y2="y + 68"
         class="disconnector_active"
-        :class="{ rotated: !modelValue }"
+        :class="{ rotated: !isActive }"
         :style="{ transformOrigin: getTransformOrigin }"
       />
     </template>
@@ -79,7 +79,7 @@ const getTransformOrigin = computed(() => {
       <line
         :x1="x + 38" :y1="y + 20" :x2="x + 76" :y2="y + 20"
         class="disconnector_active"
-        :class="{ rotated: !modelValue }"
+        :class="{ rotated: !isActive }"
         :style="{ transformOrigin: getTransformOrigin }"
       />
     </template>
@@ -101,12 +101,12 @@ const getTransformOrigin = computed(() => {
       <line
           :x1="x + 32" :y1="y + 20" :x2="x + 70" :y2="y + 20"
           class="disconnector_active_alt"
-          :class="{ rotated: !modelValue }"
+          :class="{ rotated: !isActive }"
           :style="{ transformOrigin: getTransformOrigin }"
       />
       </template>
 
-    <title>{{ id }} — {{ modelValue ? 'Включен' : 'Отключен' }}</title>
+    <title>{{ id }} — {{ isActive ? 'Включен' : 'Отключен' }}</title>
   </g>
 </template>
 

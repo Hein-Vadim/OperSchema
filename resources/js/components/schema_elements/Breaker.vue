@@ -1,18 +1,17 @@
 <script setup lang="ts">
-
 const props = defineProps<{
   id: string
   x: number
   y: number
-  modelValue: boolean
+  isActive: boolean
 }>()
 
 const emit = defineEmits<{
-  'update:modelValue': [value: boolean]
+  'update:isActive': [value: boolean]
 }>()
 
 const toggle = () => {
-  emit('update:modelValue', !props.modelValue)
+  emit('update:isActive', !props.isActive)
 }
 </script>
 
@@ -20,7 +19,7 @@ const toggle = () => {
   <g
     :id="id"
     class="breaker"
-    :stroke="modelValue ? '#0f0' : '#f00'"
+    :stroke="isActive ? '#0f0' : '#f00'"
     @click="toggle"
   >
     <!-- Хитбокс для удобного клика -->
@@ -39,10 +38,10 @@ const toggle = () => {
       :x2="x + 33"
       :y2="y + 20"
       class="breaker_on"
-      :class="{ rotated: modelValue }"
+      :class="{ rotated: isActive }"
       :style="{ transformOrigin: `${props.x + 20}px ${props.y + 20}px` }"
     />
-    <title>{{ id }} — {{ modelValue ? 'Включен' : 'Отключен' }}</title>
+    <title>{{ id }} — {{ isActive ? 'Включен' : 'Отключен' }}</title>
   </g>
 </template>
 

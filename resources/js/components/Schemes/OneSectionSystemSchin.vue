@@ -4,7 +4,7 @@
 
 <template>
     <g id="HH" stroke="rgb(0,0,0)" stroke-width="3" stroke-linecap="round">
-        <g id="Q3" class="DrawoutBreaker">
+        <g class="DrawoutBreaker">
             <rect width="44" height="100" x="153" y="0" rx="25" ry="25" fill="transparent" stroke="none"/>
             <rect width="41" height="41" x="154.5" y="29.5" />
             <line id="breaker_on" x1="162" x2="188" y1="50" y2="50" />
@@ -13,7 +13,7 @@
             <g>
                 <line x1="0" x2="8" y1="0" y2="0" transform="matrix(0,-1,1,0,175,8)" />
                 <line x1="0" x2="12" y1="0" y2="0" transform="matrix(0,-1,1,0,175,28)" />
-                <path d="M0 0L15 0" transform="matrix(-0.866025,-0.5,0.5,-0.866025,188,22)" />
+                <path d="M0 0   L15 0" transform="matrix(-0.866025,-0.5,0.5,-0.866025,188,22)" />
                 <path d="M0 0L15 0" transform="matrix(0.866025,-0.5,-0.5,-0.866025,162,22)" />
                 <path d="M0 0L15 0" transform="matrix(-0.866025,-0.500001,0.500001,-0.866025,188,15.5)" />
                 <path d="M0 0L15 0" transform="matrix(0.866025,-0.5,-0.5,-0.866025,162,15.5)" />
@@ -203,7 +203,7 @@
             <line id="breaker_on" x1="0" x2="26" y1="0" y2="0" transform="matrix(1,0,0,-1,562,200)" />
             <line x1="0" x2="25" y1="0" y2="0" transform="matrix(-0,-1,-1,0,575,150)" />
             <circle cx="2" cy="2" r="2" fill="rgb(0,0,0)" transform="matrix(1,0,0,-1,573,127)" />
-            <path d="M0 -1.5L47 -1.5L47 1.5L0 1.5L0 -1.5ZM35.1077 0L35.1077 -8.59808L50 2.38419e-07L35.1077 8.59808L35.1077 -9.53674e-07L38.1077 9.53674e-07L38.1077 6L36.6077 6L35.8577 4.70096L46.25 -1.29904L47 0L46.25 1.29904L35.8577 -4.70096L36.6077 -6L38.1077 -6L38.1077 0L35.1077 0ZM36.6077 0L36.6077 -6L47 0L36.6077 6L36.6077 0" fill="rgb(0,0,0)" fill-rule="nonzero" transform="matrix(0,1,-1,0,575,250)" />
+            <path stroke="red" d="M0 -1.5L47 -1.5L47 1.5L0 1.5L0 -1.5ZM35.1077 0L35.1077 -8.59808L50 2.38419e-07L35.1077 8.59808L35.1077 -9.53674e-07L38.1077 9.53674e-07L38.1077 6L36.6077 6L35.8577 4.70096L46.25 -1.29904L47 0L46.25 1.29904L35.8577 -4.70096L36.6077 -6L38.1077 -6L38.1077 0L35.1077 0ZM36.6077 0L36.6077 -6L47 0L36.6077 6L36.6077 0" fill="rgb(0,0,0)" fill-rule="nonzero" transform="matrix(0,1,-1,0,575,250)" />
 
             <g>
                 <line x1="0" x2="8" y1="0" y2="0" transform="matrix(0,1,1,0,575,242)" />

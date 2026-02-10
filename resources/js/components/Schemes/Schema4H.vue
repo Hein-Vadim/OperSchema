@@ -25,27 +25,27 @@ const breakerStates = ref<Record<string, boolean>>({
     <!-- Линия 1 -->
     <Disconnector
       id="QS1"
-      v-model:modelValue="disconnectorStates.QS1"
+      v-model:is-active="disconnectorStates.QS1"
       :x="55"
       :y="0"
       orientation="vertical"
     />
     <Disconnector
       id="QS5"
-      v-model:modelValue="disconnectorStates.QS5"
+      v-model:is-active="disconnectorStates.QS5"
       :x="55"
       :y="100"
       orientation="vertical"
     />
     <Breaker
       id="Q1"
-      v-model:modelValue="breakerStates.Q1"
+      v-model:is-active="breakerStates.Q1"
       :x="55"
       :y="202"
     />
     <Disconnector
       id="QS6"
-      v-model:modelValue="disconnectorStates.QS6"
+      v-model:is-active="disconnectorStates.QS6"
       :x="55"
       :y="245"
       orientation="vertical"
@@ -54,27 +54,27 @@ const breakerStates = ref<Record<string, boolean>>({
     <!-- Линия 2 -->
     <Disconnector
       id="QS2"
-      v-model:modelValue="disconnectorStates.QS2"
+      v-model:is-active="disconnectorStates.QS2"
       :x="305"
       :y="0"
       orientation="vertical"
     />
     <Disconnector
       id="QS7"
-      v-model:modelValue="disconnectorStates.QS7"
+      v-model:is-active="disconnectorStates.QS7"
       :x="305"
       :y="100"
       orientation="vertical"
     />
     <Breaker
       id="Q2"
-      v-model:modelValue="breakerStates.Q2"
+      v-model:is-active="breakerStates.Q2"
       :x="305"
       :y="202"
     />
     <Disconnector
       id="QS8"
-      v-model:modelValue="disconnectorStates.QS8"
+      v-model:is-active="disconnectorStates.QS8"
       :x="305"
       :y="245"
       orientation="vertical"
@@ -83,14 +83,14 @@ const breakerStates = ref<Record<string, boolean>>({
     <!-- Мостик (горизонтальные разъединители) -->
     <Disconnector
       id="QS3"
-      v-model:modelValue="disconnectorStates.QS3"
+      v-model:is-active="disconnectorStates.QS3"
       :x="76"
       :y="80"
       orientation="horizontal-alt"
     />
     <Disconnector
       id="QS4"
-      v-model:modelValue="disconnectorStates.QS4"
+      v-model:is-active="disconnectorStates.QS4"
       :x="215"
       :y="80"
       orientation="horizontal"
